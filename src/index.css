@@ -1,0 +1,131 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: 'Oxanium', sans-serif;
+    --font-body: 'Plus Jakarta Sans', sans-serif;
+    --safe-top: env(safe-area-inset-top, 0px);
+    --safe-right: env(safe-area-inset-right, 0px);
+    --safe-bottom: env(safe-area-inset-bottom, 0px);
+    --safe-left: env(safe-area-inset-left, 0px);
+  }
+
+  html,
+  body,
+  #root {
+    position: fixed;
+    inset: 0;
+    width: 100dvw;
+    height: 100dvh;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background-color: #0b0d10;
+    font-family: var(--font-body);
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+    overscroll-behavior: none;
+    touch-action: manipulation;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-body {
+  font-family: var(--font-body);
+}
+
+.safe-viewport-pad {
+  padding-top: max(8px, var(--safe-top));
+  padding-right: max(10px, var(--safe-right));
+  padding-bottom: max(8px, var(--safe-bottom));
+  padding-left: max(10px, var(--safe-left));
+}
+
+.safe-title-pad {
+  padding-top: max(12px, var(--safe-top));
+  padding-right: max(16px, var(--safe-right));
+  padding-bottom: max(12px, var(--safe-bottom));
+  padding-left: max(16px, var(--safe-left));
+}
+
+.touch-control-btn {
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.hud-panel {
+  background: rgba(11, 13, 18, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.hud-panel-accent {
+  background: rgba(16, 18, 24, 0.86);
+  border: 1px solid rgba(239, 68, 68, 0.45);
+}
+
+.racing-slant {
+  transform: skewX(-10deg);
+}
+
+.racing-unslant {
+  transform: skewX(10deg);
+}
+
+@keyframes phone-rotate-hint {
+  0%, 15% {
+    transform: rotate(0deg);
+  }
+  50%, 65% {
+    transform: rotate(-90deg);
+  }
+  95%, 100% {
+    transform: rotate(0deg);
+  }
+}
+
+.animate-rotate-phone {
+  animation: phone-rotate-hint 2.4s ease-in-out infinite;
+}
+
+@keyframes indeterminate-slide {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(300%);
+  }
+}
+
+.animate-indeterminate {
+  animation: indeterminate-slide 1.35s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-rotate-phone {
+    animation: none;
+    transform: rotate(-90deg);
+  }
+  .animate-indeterminate {
+    animation: none;
+    transform: translateX(0%);
+    width: 100%;
+    opacity: 0.6;
+  }
+}
+
+/* Compact proportional HUD scaling for short landscape phones (e.g. Android 360px-430px height) */
+@media (max-height: 460px) and (orientation: landscape) {
+  .hud-scale-compact {
+    transform: scale(0.88);
+  }
+}
+
+@media (max-height: 360px) and (orientation: landscape) {
+  .hud-scale-compact {
+    transform: scale(0.78);
+  }
+}
